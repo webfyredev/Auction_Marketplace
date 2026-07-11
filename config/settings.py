@@ -127,6 +127,8 @@ REST_FRAMEWORK = {
     ),
 }
 
+AUTH_USER_MODEL = "accounts.User"
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "Auction Marketplace API",
     "DESCRIPTION": "Backend Engineering Assignment",

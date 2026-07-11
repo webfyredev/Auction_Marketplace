@@ -1,4 +1,7 @@
 from django.urls import path
-from . import views
+from .views import *
 
-urlpatterns = []
+urlpatterns = [
+    path("", AuctionListCreateView.as_view(), name='auction-list'),
+    path("<int:pk>/", AuctionRetrieveUpdateDestroyView.as_view(), name='auction-detail',)
+]

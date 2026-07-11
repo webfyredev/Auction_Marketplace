@@ -16,7 +16,7 @@ class AuctionListCreateView(generics.ListCreateAPIView):
         serializer.save(owner=self.request.user)
     
     def get_queryset(self):
-        expired_auctions = Auction.objects.filteR(status=Auction.Status.ACTIVE, end_time__lte=timezone.now())
+        expired_auctions = Auction.objects.filter(status=Auction.Status.ACTIVE, end_time__lte=timezone.now())
         for auction in expired_auctions:
             complete_auction(auction)
         
